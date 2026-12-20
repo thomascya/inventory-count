@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4e79">
+  <title>ספירת מלאי</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <!-- iPhone: icon and full-screen mode after "Add to Home Screen" -->
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ספירה">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <strong>ספירת מלאי</strong>
+      <span id="progressMini"></span>
+      <button id="syncBtn" class="sync off" title="סנכרון"></button>
+      <button id="whoBtn" class="link"></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ספירה -->
+    <section id="tab-count" class="tab active">
+      <div class="searchbar">
+        <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder='חיפוש לפי תיאור או מק"ט' inputmode="text" enterkeyhint="search">
+        <button id="kbBtn" class="kb" title="החלפת מקלדת">123</button>
+        <button id="clearBtn" class="kb" title="ניקוי">✕</button>
+      </div>
+      <div id="chips" class="chips"></div>
+      <div id="resultInfo" class="info"></div>
+      <ul id="results" class="rows"></ul>
+      <div id="moreBox"></div>
+      <button id="addFreeBtn" class="secondary wide">+ פריט שלא ברשימה</button>
+    </section>
+
+    <!-- התקדמות -->
+    <section id="tab-progress" class="tab">
+      <div id="stats" class="stats"></div>
+      <div id="valueFilters" class="filters">
+        <label><input type="checkbox" id="onlyValuable" checked> רק פריטים ששווים 200 ₪ ומעלה (לפי הספירה הקודמת)</label>
+        <label>מיון:
+          <select id="sortMissing">
+            <option value="value">לפי שווי בספירה הקודמת</option>
+            <option value="code">לפי מק"ט</option>
+          </select>
+        </label>
+      </div>
+      <div id="clashBox"></div>
+      <h3>עוד לא נספרו</h3>
+      <ul id="missing" class="plain"></ul>
+      <h3>פריטים שלא ברשימה</h3>
+      <ul id="freeList" class="plain"></ul>
+    </section>
+
+    <!-- ייצוא -->
+    <section id="tab-export" class="tab">
+      <h3>העתקה למערכת המלאי</h3>
+      <p id="priorityPhoneNote" class="hint" hidden>ההעתקה למערכת המלאי (למשל פריוריטי) נעשית מהמחשב: פותחים את האפליקציה בדפדפן במחשב, נכנסים ללשונית "ייצוא" ומעתיקים משם.</p>
+      <div id="prioritySection">
+      <p class="hint">מועתקים מק"ט וכמות, מופרדים בטאב, בלי כותרת. התאריך מוצג כאן לבדיקה ולא מועתק. מדביקים ישירות במערכת המלאי, בלי לעבור דרך אקסל.</p>
+      <p class="hint">ימי הספירה (לחיצה על יום בוחרת אותו):</p>
+      <ul id="daysList" class="plain days"></ul>
+      <div class="filters">
+        <label>מתאריך <input type="date" id="fromDate"></label>
+        <label>עד תאריך <input type="date" id="toDate"></label>
+      </div>
+      <div id="pasteInfo" class="info"></div>
+      <button id="copyBtn" class="primary wide">העתק להדבקה</button>
+      <textarea id="pastePreview" readonly rows="6"></textarea>
+      </div>
+
+      <h3>קובץ לרואה החשבון</h3>
+      <p class="hint">מק"ט, תאור, כמות, מחיר, ערך, תאריך ספירה והערה, ובסוף סכום כולל.</p>
+      <button id="xlsxBtn" class="secondary wide">הורדת קובץ אקסל</button>
+
+      <h3>גיבוי</h3>
+      <p class="hint">הסנכרון שומר הכול בגוגל שיטס. הגיבוי הוא עותק נוסף של כל הספירות שבטלפון הזה, למקרה חירום.</p>
+      <div class="row2">
+        <button id="backupBtn" class="secondary">הורדת גיבוי</button>
+        <label class="secondary filebtn">שחזור מגיבוי<input type="file" id="restoreFile" accept=".json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button data-tab="count" class="active">ספירה</button>
+    <button data-tab="progress">התקדמות</button>
+    <button data-tab="export">ייצוא</button>
+  </nav>
+
+  <div id="modal" class="modal hidden">
+    <div class="box">
+      <div id="modalText"></div>
+      <div id="modalInputs"></div>
+      <div id="modalBtns" class="btns"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="xlsx.js"></script>
+  <script src="search.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
