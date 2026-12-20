@@ -1,0 +1,18 @@
+# Your own data stays on your computer: item exports, count files, backups
+*.xlsx
+*.xls
+*.zip
+גיבוי*.json
+/items.csv
+
+# Claude Code: personal settings and notes
+.claude/settings.local.json
+CLAUDE.local.md
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+__pycache__/
+node_modules/

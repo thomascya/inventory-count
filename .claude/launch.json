@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "inventory-app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8770", "--bind", "127.0.0.1", "--directory", "app"],
+      "port": 8770
+    },
+    {
+      "name": "mock-sync",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/mock_sync_server.js", "8790"],
+      "port": 8790
+    }
+  ]
+}
